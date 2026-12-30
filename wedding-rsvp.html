@@ -8,14 +8,8 @@
 <meta property="og:description" content="9 Oktober 2027 · Cradle Valley">
 <meta property="og:image" content="https://thanesnyman.github.io/Die_Snymans/troufoto.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
-<!--
-NOTAS
-* Laai tafel.jpg saam met hierdie bladsy op (in die hooflys, nie in "photos" nie).
-* Kyk dat die seremonietyd (15:00) reg is, en vul die [hakies] in.
-* RSVP's gaan na dieselfde Google Sheet as die save the date (alles in die boodskap-kolom). Stuur 'n toetsantwoord.
--->
 <style>
-:root{--bg:#f4f9fc;--card:#fff;--ink:#2e2328;--muted:#6f6168;--accent:#7b2d3b;--on:#fff;--line:#d5e3ee;box-sizing:border-box}
+:root{--bg:#f4f9fc;--card:#fff;--ink:#2e2328;--muted:#6f6168;--accent:#7b2d3b;--on:#fff;--line:#d5e3ee}
 @media (prefers-color-scheme:dark){:root{--bg:#1a1417;--card:#261c20;--ink:#f1e8ec;--muted:#b7a6ad;--accent:#a9cbe3;--on:#1a1417;--line:#3b2c32}}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:60px}
@@ -27,49 +21,47 @@ section{max-width:900px;margin:0 auto;padding:76px 22px}
 h2{font-size:clamp(34px,7vw,52px);text-align:center;margin-bottom:6px}
 .sub{text-align:center;color:var(--muted);margin:0 0 36px;font:italic 21px "Cormorant Garamond",serif}
 #fx{position:fixed;inset:0;pointer-events:none;z-index:60}
-#home{max-width:none;min-height:88vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff;position:relative;overflow:hidden;background:linear-gradient(120deg,#4a1220,#7b2d3b,#5d8fb3,#a9cbe3,#7b2d3b);background-size:300% 300%;animation:flow 14s ease infinite;text-shadow:0 2px 14px rgba(0,0,0,.25)}
+#home{max-width:none;min-height:88vh;position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff;background:linear-gradient(120deg,#4a1220,#7b2d3b,#5d8fb3,#a9cbe3,#7b2d3b);background-size:300% 300%;animation:flow 14s ease infinite;text-shadow:0 2px 14px rgba(0,0,0,.25)}
 @keyframes flow{50%{background-position:100% 50%}}
-.hs,.hs .s,.hshade{position:absolute;inset:0}
-.hs .s{background-size:cover;background-position:center;opacity:0;transition:opacity 1.4s,transform 7s linear}
-.hs .s.on{opacity:1;transform:scale(1.07)}
+.s,.hshade{position:absolute;inset:0}
+.s{background-size:cover;background-position:center;opacity:0;transition:opacity 1.4s,transform 7s linear}
+.s.on{opacity:1;transform:scale(1.07)}
 .hshade{background:linear-gradient(rgba(74,18,32,.55),rgba(74,18,32,.35) 45%,rgba(74,18,32,.72))}
 .hc{position:relative;display:flex;flex-direction:column;align-items:center}
 .kicker{letter-spacing:.35em;text-transform:uppercase;font-size:13px}
 #names{font-size:clamp(50px,13vw,110px);line-height:1.05;margin:14px 0}
-.ch{display:inline-block;animation:pop .8s cubic-bezier(.3,1.6,.5,1) both}
-@keyframes pop{from{opacity:0;transform:translateY(50px) scale(.3) rotate(-14deg)}}
-#dateText{font:600 clamp(22px,5vw,32px) "Cormorant Garamond",serif;letter-spacing:.1em}
+.date{font:600 clamp(22px,5vw,32px) "Cormorant Garamond",serif;letter-spacing:.1em}
 .cd{display:flex;justify-content:center;gap:12px;margin:32px 0;flex-wrap:wrap}
-.cd div{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.4);border-radius:16px;padding:14px 18px;min-width:80px}
+.cd div{background:rgba(255,255,255,.18);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.4);border-radius:16px;padding:14px 18px;min-width:80px}
 .cd b{display:block;font:600 32px "Cormorant Garamond",serif}
 .cd span{font-size:12px;letter-spacing:.14em;text-transform:uppercase}
-.mqw{overflow:hidden;white-space:nowrap;background:var(--accent);color:var(--on);padding:12px 0;font:500 14px Jost,sans-serif;letter-spacing:.25em}
+.mqw{overflow:hidden;white-space:nowrap;background:var(--accent);color:var(--on);padding:12px 0;font-size:14px;letter-spacing:.25em}
 #mq{display:inline-block;animation:mq 28s linear infinite}
 @keyframes mq{to{transform:translateX(-50%)}}
-.rv{opacity:0;transform:translateY(40px);transition:opacity .9s,transform .9s}
-.rv.in{opacity:1;transform:none}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px;overflow-wrap:anywhere}
-.two{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px;transition:transform .3s,box-shadow .3s}
+.card:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(123,45,59,.18)}
+.two{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
 .tl{border-left:2px solid var(--line);margin-left:8px}
 .tl div{position:relative;padding:0 0 28px 28px}
-.tl div::before{content:"";position:absolute;left:-8px;top:8px;width:14px;height:14px;border-radius:50%;background:var(--accent)}
+.tl div::before{content:"";position:absolute;left:-8px;top:8px;width:14px;height:14px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 6px rgba(169,203,227,.5)}
 .tl small{color:var(--accent);letter-spacing:.1em;text-transform:uppercase}
 .tl h3{font-size:26px}
 .row{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}
 .row:last-child{border:0}.row b{font-weight:500}
 .btn{display:inline-block;background:var(--accent);color:var(--on);text-decoration:none;padding:13px 28px;margin:4px;border-radius:999px;border:0;cursor:pointer;font:500 16px Jost,sans-serif}
+.white{background:#fff;color:#7b2d3b}
 .c{text-align:center}
-a.l{color:var(--accent)}
-.gal{position:relative;aspect-ratio:16/10;border-radius:20px;overflow:hidden;background:var(--line)}
+.sw{display:flex;justify-content:center;gap:12px;margin:22px 0 0}
+.sw i{width:44px;height:44px;border-radius:50%;border:3px solid #fff;box-shadow:0 4px 12px rgba(0,0,0,.2)}
+iframe{width:100%;height:300px;border:0;border-radius:18px;margin-top:20px}
+.gal{position:relative;aspect-ratio:16/10;border-radius:20px;overflow:hidden;background:linear-gradient(160deg,#7b2d3b,#a9cbe3)}
 .g{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity 1.2s}
 .g.on{opacity:1}
-.gd{display:flex;justify-content:center;gap:10px;margin-top:14px}
-.gd button{width:10px;height:10px;border-radius:50%;border:1px solid var(--accent);background:transparent;padding:0;cursor:pointer}
-.gd button.on{background:var(--accent)}
-.sw{display:flex;justify-content:center;gap:20px;flex-wrap:wrap;margin-bottom:30px}
-.sw i{display:block;width:80px;height:80px;border-radius:50%;margin:0 auto 6px;border:4px solid var(--card);box-shadow:0 6px 18px rgba(0,0,0,.2)}
-.foto{display:block;width:100%;max-width:520px;margin:0 auto 24px;border-radius:20px}
-iframe{width:100%;height:300px;border:0;border-radius:18px;margin-top:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:6px;margin-top:20px}
+.grid[hidden]{display:none}
+.grid img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px;cursor:pointer}
+#lb{position:fixed;inset:0;z-index:50;background:rgba(15,8,11,.95);display:none;align-items:center;justify-content:center;padding:16px}
+#lb img{max-width:100%;max-height:100%}
 details{border-bottom:1px solid var(--line);padding:16px 4px}
 summary{cursor:pointer;font:600 23px "Cormorant Garamond",serif}
 details p{margin:10px 0 0;color:var(--muted)}
@@ -77,177 +69,159 @@ input,select,textarea{width:100%;padding:12px;margin:6px 0 14px;border:1px solid
 label{font-size:14px;color:var(--muted)}
 footer{text-align:center;color:var(--muted);padding:40px 22px 90px;font-size:14px}
 #fab{position:fixed;right:16px;bottom:16px;z-index:40;width:60px;height:60px;border-radius:50%;border:0;background:var(--accent);font-size:28px;cursor:pointer}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <canvas id="fx"></canvas>
 <nav>
-<a href="#home">Tuis</a><a href="#story">Ons Storie</a><a href="#timeline">Tydlyn</a><a href="#gallery">Foto's</a><a href="#details">Besonderhede</a><a href="#kleure">Kleure</a><a href="#schedule">Program</a><a href="#stay">Verblyf</a><a href="#playlist">Speellys</a><a href="#faq">Vrae</a><a href="#rsvp">RSVP</a><a href="#gifts">Geskenke</a>
+<a href="#home">Tuis</a><a href="#story">Ons Storie</a><a href="#timeline">Tydlyn</a><a href="#gallery">Foto's</a><a href="#details">Besonderhede</a><a href="#schedule">Program</a><a href="#stay">Verblyf</a><a href="#playlist">Speellys</a><a href="#faq">Vrae</a><a href="#rsvp">RSVP</a><a href="#gifts">Geskenke</a>
 </nav>
 
 <section id="home">
-<div class="hs" id="hs"></div><div class="hshade"></div>
+<div id="hs"></div><div class="hshade"></div>
 <div class="hc">
 <div class="kicker">Ons gaan trou</div>
-<h1 id="names"></h1>
-<div id="dateText">Saterdag, 9 Oktober 2027</div>
-<div>Cradle Valley, Muldersdrift</div>
+<h1 id="names">Thane &amp; Chanel</h1>
+<div class="date">Saterdag, 9 Oktober 2027</div>
+<div>Cradle Valley</div>
 <div class="cd"><div><b id="d">0</b><span>Dae</span></div><div><b id="h">0</b><span>Ure</span></div><div><b id="m">0</b><span>Minute</span></div><div><b id="s">0</b><span>Sekondes</span></div></div>
-<a class="btn" style="background:#fff;color:#7b2d3b" href="#rsvp">RSVP nou 💌</a>
+<a class="btn white" href="#rsvp">RSVP nou 💌</a>
 </div>
 </section>
 <div class="mqw"><div id="mq"></div></div>
 
 <section id="story">
-<h2 class="rv">Ons Storie</h2><p class="sub rv">Hoe alles begin het</p>
+<h2>Ons Storie</h2><p class="sub">Hoe alles begin het</p>
 <div class="two">
-<div class="card rv"><h3>Die Begin</h3><p>[Vertel hoe julle ontmoet het.]</p></div>
-<div class="card rv"><h3>Die Verlowing</h3><p>[Vertel waar en wanneer die vraag gevra is.]</p></div>
+<div class="card"><h3>Die Begin</h3><p>Vertel hier hoe julle ontmoet het.</p></div>
+<div class="card"><h3>Die Verlowing</h3><p>Vertel hoe die groot vraag gevra is: waar, wanneer en hoe.</p></div>
 </div>
 </section>
 
 <section id="timeline">
-<h2 class="rv">Ons Tydlyn</h2><p class="sub rv">Die oomblikke wat ons hier gebring het</p>
+<h2>Ons Tydlyn</h2><p class="sub">Die oomblikke wat ons hier gebring het</p>
 <div class="tl">
-<div class="rv"><small>[Maand Jaar]</small><h3>Eerste Ontmoeting</h3><p>[Kort onderskrif]</p></div>
-<div class="rv"><small>[Maand Jaar]</small><h3>Leer Ken Mekaar</h3><p>[Kort onderskrif]</p></div>
-<div class="rv"><small>[Datum]</small><h3>Amptelik Saam</h3><p>[Kort onderskrif]</p></div>
-<div class="rv"><small>[Datum]</small><h3>Die Verlowing</h3><p>[Kort onderskrif]</p></div>
-<div class="rv"><small>9 Oktober 2027</small><h3>Die Troue</h3><p>Die beste partytjie van die jaar.</p></div>
+<div><small>[Maand Jaar]</small><h3>Eerste Ontmoeting</h3><p>'n Kort beskrywing.</p></div>
+<div><small>[Maand Jaar]</small><h3>Leer Ken Mekaar</h3><p>'n Kort beskrywing.</p></div>
+<div><small>[Datum]</small><h3>Amptelik Saam</h3><p>'n Kort beskrywing.</p></div>
+<div><small>[Datum]</small><h3>Die Verlowing</h3><p>Die antwoord was ja!</p></div>
+<div><small>9 Oktober 2027</small><h3>Die Troue</h3><p>Die beste partytjie van die jaar.</p></div>
 </div>
 </section>
 
 <section id="gallery">
-<h2 class="rv">Ons Foto's</h2><p class="sub rv">'n Klein skyfievertoning van ons</p>
-<div class="gal rv" id="gal"></div><div class="gd" id="gd"></div>
-<p class="c"><a class="btn" href="gallery.html">Sien meer van ons →</a></p>
+<h2>Ons Foto's</h2><p class="sub">'n Klein skyfievertoning van ons</p>
+<div class="gal" id="gal"></div>
+<p class="c"><button class="btn" id="more" type="button">Sien meer van ons →</button></p>
+<div class="grid" id="grid" hidden></div>
 </section>
 
 <section id="details">
-<h2 class="rv">Troue Besonderhede</h2><p class="sub rv">Seremonie, ete en dans op een plek</p>
-<div class="card rv">
+<h2>Troue Besonderhede</h2><p class="sub">Seremonie, ete en dans op een plek</p>
+<div class="card">
 <div class="row"><b>Datum</b><span>Saterdag, 9 Oktober 2027</span></div>
-<div class="row"><b>Tyd</b><span>15:00. Sit asseblief 15 minute vroeër.</span></div>
-<div class="row"><b>Venue</b><span>Cradle Valley</span></div>
-<div class="row"><b>Adres</b><span>12 R374, Zwartkop, Muldersdrift, 1739</span></div>
+<div class="row"><b>Tyd</b><span>15:00. Wees asseblief 15 minute vroeg.</span></div>
+<div class="row"><b>Venue</b><span>Cradle Valley, 12 R374, Zwartkop, Muldersdrift, 1739</span></div>
+<div class="sw" aria-label="Ons kleurpalet"><i style="background:#4a1220"></i><i style="background:#7b2d3b"></i><i style="background:#a9cbe3"></i><i style="background:#dcebf5"></i></div>
+<div class="c">Ons kleure: burgundy en ligblou</div>
 </div>
 <iframe title="Kaart na Cradle Valley" loading="lazy" src="https://maps.google.com/maps?q=Cradle+Valley,+R374,+Zwartkop,+Muldersdrift&output=embed"></iframe>
-<p class="c"><a class="btn" target="_blank" rel="noopener" href="https://maps.google.com/?q=Cradle+Valley,+12+R374,+Zwartkop,+Muldersdrift,+1739">Kry Aanwysings 📍</a> <a class="btn" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Thane+%26+Chanel+se+Troue&dates=20271009T150000/20271010T000000&ctz=Africa/Johannesburg&location=Cradle+Valley%2C+12+R374%2C+Zwartkop%2C+Muldersdrift%2C+1739">Voeg by Kalender 📅</a></p>
-</section>
-
-<section id="kleure">
-<h2 class="rv">Ons Kleure</h2><p class="sub rv">Dowwe blou en burgundy</p>
-<div class="sw rv">
-<div class="c"><i style="background:#4a1220"></i>Diep wynrooi</div>
-<div class="c"><i style="background:#7b2d3b"></i>Burgundy</div>
-<div class="c"><i style="background:#8fa9c4"></i>Dowwe blou</div>
-<div class="c"><i style="background:#dcebf5"></i>Poeierblou</div>
-</div>
-<img class="foto rv" src="tafel.jpg" alt="Tafelversiering met 'n protea, donkerrooi blomme, kerse en 'n dowwe blou tafelloper">
-<p class="c rv">Op die tafels: drywende kerse, proteas, gipskruid en dahlias.</p>
+<p class="c"><a class="btn" href="https://maps.google.com/?q=Cradle+Valley,+12+R374,+Zwartkop,+Muldersdrift,+1739" target="_blank" rel="noopener">Kry Aanwysings 📍</a> <a class="btn" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Thane+%26+Chanel+se+Troue&dates=20271009T150000/20271010T000000&ctz=Africa/Johannesburg&location=Cradle+Valley%2C+12+R374%2C+Zwartkop%2C+Muldersdrift%2C+1739" target="_blank" rel="noopener">Voeg by Kalender 📅</a></p>
 </section>
 
 <section id="schedule">
-<h2 class="rv">Program</h2><p class="sub rv">Saterdag, 9 Oktober 2027</p>
-<div class="card rv">
+<h2>Program</h2><p class="sub">Saterdag, 9 Oktober 2027</p>
+<div class="card">
 <div class="row"><b>💍 Seremonie</b><span>15:00</span></div>
 <div class="row"><b>🥂 Versnaperinge</b><span>[00:00]</span></div>
 <div class="row"><b>🍽️ Onthaal</b><span>[00:00]</span></div>
-<div class="row"><b>🪩 Dans &amp; Vier Fees</b><span>[00:00]</span></div>
+<div class="row"><b>🪩 Dans &amp; Kuier</b><span>[00:00]</span></div>
 </div>
 </section>
 
 <section id="stay">
-<h2 class="rv">Verblyf</h2><p class="sub rv">Bly oor by Cradle Valley</p>
+<h2>Verblyf</h2><p class="sub">Bly oor by die venue</p>
 <div class="two">
-<div class="card rv"><h3>Vir ons gaste gereserveer</h3><p>Kamers 1–23 en Cottage 1 word tot <b>einde Julie 2027</b> eksklusief vir ons gaste gehou. Kamers wat dan nog nie betaal is nie, word vrygestel aan die publiek.</p></div>
-<div class="card rv"><h3>Hoe om te bespreek</h3><p>Kontak die troukoördineerder of die gastehuis direk om jou bespreking te bevestig.</p><p><a class="l" href="mailto:bookings@cradlevalley.co.za?subject=Verblyf%20-%20Thane%20%26%20Chanel%20se%20troue">bookings@cradlevalley.co.za</a><br><a class="l" href="tel:+27796973039">079 697 3039</a></p></div>
-<div class="card rv"><h3>Betaling</h3><p>Volle betaling (100%) is nodig binne 48 uur nadat jy bevestig het en die proforma-faktuur uitgereik is. Gebruik “Pay Now” op die faktuur of doen 'n EFT. Cradle Valley se standaard kansellasiebeleid geld.</p></div>
+<div class="card"><h3>Gereserveer vir ons gaste</h3><p>Kamers 1 tot 23 en Kothuis 1 by Cradle Valley is eksklusief vir ons gaste gereserveer tot <b>einde Julie 2027</b>. Kamers wat teen dan nie betaal is nie, word vrygestel vir ander besprekings, ook vir die publiek.</p></div>
+<div class="card"><h3>Hoe om te bespreek</h3><p>Kontak die Troukoördineerder of die gastehuis se besprekingspan direk om jou bespreking te bevestig. Gee jou volle naam en van, kontaknommer en e-posadres.</p></div>
+<div class="card"><h3>Betaling</h3><p>Volle betaling (100%) is nodig binne 48 uur nadat jy bevestig het dat jy verblyf benodig en die proforma-faktuur uitgereik is. Betaal met die “Pay Now”-knoppie op die faktuur of per EFT. Cradle Valley se standaard kansellasiebeleid geld.</p></div>
 </div>
+<p class="c" style="margin-top:26px"><a class="btn" href="mailto:bookings@cradlevalley.co.za?subject=Verblyf%3A%20Thane%20%26%20Chanel%20se%20troue%2C%209%20Oktober%202027">E-pos besprekings ✉️</a> <a class="btn" href="tel:+27796973039">Bel 079 697 3039 📞</a></p>
+<p class="c">bookings@cradlevalley.co.za</p>
 </section>
 
 <section id="playlist">
-<h2 class="rv">Ons Speellys</h2><p class="sub rv">Help ons om die perfekte dansvloer te bou</p>
-<p class="c rv"><a class="btn" target="_blank" rel="noopener" href="https://open.spotify.com/playlist/5n5kC9Qvxk2O203o6GjWGb?si=X7cJN6NlR2-ZPqBtNJmRYg">Voeg 'n Liedjie By 🎶</a></p>
+<h2>Ons Speellys</h2><p class="sub">Help ons om die perfekte dansvloer te bou</p>
+<p class="c"><a class="btn" href="https://open.spotify.com/playlist/5n5kC9Qvxk2O203o6GjWGb" target="_blank" rel="noopener">Voeg 'n Liedjie By 🎶</a></p>
 </section>
 
 <section id="faq">
-<h2 class="rv">Vrae</h2><p class="sub rv">Wat gaste gewoonlik vra</p>
-<details><summary>Wat moet ek dra?</summary><p>[Drag. Burgundy en dowwe blou is welkom!]</p></details>
+<h2>Vrae</h2><p class="sub">Wat gaste gewoonlik vra</p>
+<details><summary>Wat moet ek aantrek?</summary><p>[Kleredrag. Burgundy en ligblou is welkom!]</p></details>
 <details><summary>Is kinders welkom?</summary><p>[Julle antwoord]</p></details>
 <details><summary>Kan ek 'n metgesel bring?</summary><p>[Julle antwoord]</p></details>
-<details><summary>Hoe is die weer?</summary><p>[Tipiese weer vir die datum]</p></details>
+<details><summary>Hoe is die weer?</summary><p>[Tipiese weer vir die tyd van die jaar]</p></details>
 <details><summary>Mag ek foto's neem tydens die seremonie?</summary><p>[Julle antwoord]</p></details>
 </section>
 
 <section id="rsvp">
-<h2 class="rv">RSVP</h2><p class="sub rv" id="by">Laat weet ons asseblief of jy kom</p>
-<div class="card rv">
-<label for="rn">Jou naam en van</label><input id="rn" autocomplete="name">
-<label for="rc">Kontaknommer</label><input id="rc" type="tel" autocomplete="tel">
-<label for="re">E-posadres</label><input id="re" type="email" autocomplete="email">
-<label for="ra">Gaan jy daar wees?</label>
+<h2>RSVP</h2><p class="sub">Laat weet ons asseblief of jy kom</p>
+<div class="card" id="box">
+<label for="rn">Jou naam (of name)</label><input id="rn">
+<label for="ra">Gaan jy by ons wees?</label>
 <select id="ra"><option value="Ja">Ja, ons sal daar wees 🎉</option><option value="Kan nie kom nie">Ongelukkig kan ons nie kom nie</option></select>
 <label for="rg">Aantal gaste</label><input id="rg" type="number" min="1" value="1">
-<label for="rv">Wil jy by Cradle Valley oorslaap?</label>
-<select id="rv"><option>Nee</option><option>Ja</option></select>
-<label for="rm">Name van gaste, dieetvereistes of 'n boodskap</label><textarea id="rm" rows="3"></textarea>
-<p class="c" id="st" role="status"></p>
+<label for="rm">Dieetvereistes of 'n boodskap</label><textarea id="rm" rows="3"></textarea>
+<p class="c" id="err" role="alert"></p>
 <p class="c"><button class="btn" id="send" type="button">Stuur RSVP 💌</button></p>
 </div>
 </section>
 
 <section id="gifts">
-<h2 class="rv">Geskenke</h2><p class="sub rv">Julle teenwoordigheid is al wat ons nodig het</p>
-<p class="c">[Kort nota oor geskenke, bankbesonderhede of 'n geskenklys]</p>
+<h2>Geskenke</h2><p class="sub">Jou teenwoordigheid is al wat ons nodig het</p>
+<p class="c">[Voeg hier 'n kort nota oor geskenke by.]</p>
 </section>
 
 <footer>Met liefde gemaak · Thane &amp; Chanel</footer>
 <button id="fab" type="button" aria-label="Konfetti">🎉</button>
+<div id="lb"><img id="lbi" alt="Foto van ons"></div>
 
 <script>
-// ===== VERANDER HIER =====
 var SHEET_URL="https://script.google.com/macros/s/AKfycbwn7soXdcJUKqZ7ie7OEBxxGI6xG1j-g3hiD1emy9pBSZ22J4ZrbgaJPf3i6wJBZbo-Fg/exec";
 var REPO="thanesnyman/Die_Snymans";
-var RSVP_BY="";   // bv. "31 Julie 2027"
-// =========================
 var $=function(i){return document.getElementById(i)};
-if(RSVP_BY)$("by").textContent="Antwoord asseblief voor "+RSVP_BY;
-"Thane & Chanel".split("").forEach(function(ch,k){var s=document.createElement("span");s.className="ch";s.textContent=ch==" "?"\u00a0":ch;s.style.animationDelay=(k*.07+.2)+"s";$("names").appendChild(s)});
 var t0="ONS GAAN TROU ✦ 9 OKTOBER 2027 ✦ CRADLE VALLEY ✦ ";
 $("mq").textContent=t0+t0+t0+t0+t0+t0;
 function tick(){var s=Math.max(0,Math.floor((new Date("2027-10-09T15:00:00+02:00")-new Date())/1000));
 $("d").textContent=Math.floor(s/86400);$("h").textContent=Math.floor(s%86400/3600);$("m").textContent=Math.floor(s%3600/60);$("s").textContent=s%60}
 tick();setInterval(tick,1000);
 
-var cv=$("fx"),cx=cv.getContext("2d"),P=[],W,H,COL=["#7b2d3b","#a9cbe3","#ffffff","#e8b4bf","#8fa9c4"];
+var cv=$("fx"),cx=cv.getContext("2d"),P=[],W,H,COL=["#7b2d3b","#a9cbe3","#ffffff","#e8b4bf","#5d8fb3"];
 function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight}rs();addEventListener("resize",rs);
-function burst(x,y,n){for(var k=0;k<n;k++){var a=Math.random()*6.283,s=4+Math.random()*9;P.push({x:x,y:y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-6,c:COL[k%COL.length],l:150})}}
-(function loop(){cx.clearRect(0,0,W,H);for(var k=P.length-1;k>=0;k--){var p=P[k];p.x+=p.vx;p.y+=p.vy;p.vy+=.22;p.vx*=.99;if(--p.l<0||p.y>H+20){P.splice(k,1);continue}cx.fillStyle=p.c;cx.fillRect(p.x,p.y,8,5)}requestAnimationFrame(loop)})();
+function burst(x,y,n){for(var k=0;k<n;k++){var a=Math.random()*6.283,s=4+Math.random()*9;P.push({x:x,y:y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-6,c:COL[k%5],l:120+Math.random()*60})}}
+(function loop(){cx.clearRect(0,0,W,H);for(var k=P.length-1;k>=0;k--){var p=P[k];p.x+=p.vx;p.y+=p.vy;p.vy+=.22;p.vx*=.99;if(--p.l<0||p.y>H){P.splice(k,1);continue}cx.fillStyle=p.c;cx.fillRect(p.x,p.y,9,6)}requestAnimationFrame(loop)})();
 setTimeout(function(){burst(W*.5,H*.35,150)},600);
 $("fab").onclick=function(){burst(W*.5,H*.6,150)};
 
-var hs=[],gs=[],gd=[],hi=0,gi=0;
-function gz(n){gi=n;gs.forEach(function(e,k){e.classList.toggle("on",k===n)});gd.forEach(function(e,k){e.classList.toggle("on",k===n)})}
-function hz(n){hi=n;hs.forEach(function(e,k){e.classList.toggle("on",k===n)})}
-function get(f){return fetch("https://api.github.com/repos/"+REPO+"/contents/"+f).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(a){return a.filter(function(x){return x.type==="file"&&/\.(jpe?g|png|webp|gif|avif)$/i.test(x.name)}).map(function(x){return encodeURI((f?f+"/":"")+x.name)})})}
-get("photos").then(function(l){l.slice(0,12).forEach(function(u,n){
-var a=document.createElement("div");a.className="s";a.style.backgroundImage="url('"+u+"')";$("hs").appendChild(a);hs.push(a);
-var g=document.createElement("div");g.className="g";g.style.backgroundImage=a.style.backgroundImage;$("gal").appendChild(g);gs.push(g);
-var b=document.createElement("button");b.type="button";b.setAttribute("aria-label","Foto "+(n+1));b.onclick=function(){gz(n)};$("gd").appendChild(b);gd.push(b)});
-if(hs.length){hz(0);gz(0);setInterval(function(){hz((hi+1)%hs.length);gz((gi+1)%gs.length)},5000)}}).catch(function(){});
-
-var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)e.target.classList.add("in")})},{threshold:.1});
-document.querySelectorAll(".rv").forEach(function(e){io.observe(e)});
+function slides(els){var i=0;if(!els.length)return;els[0].classList.add("on");setInterval(function(){els[i].classList.remove("on");i=(i+1)%els.length;els[i].classList.add("on")},5000)}
+function add(parent,cls,u){var d=document.createElement("div");d.className=cls;d.style.backgroundImage="url('"+u+"')";$(parent).appendChild(d);return d}
+fetch("https://api.github.com/repos/"+REPO+"/contents/photos").then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(a){
+var l=a.map(function(x){return x.name}).filter(function(n){return /\.(jpe?g|png|webp|gif|avif)$/i.test(n)}).map(function(n){return "photos/"+encodeURIComponent(n)});
+slides(l.slice(0,12).map(function(u){return add("hs","s",u)}));
+slides(l.slice(0,12).map(function(u){return add("gal","g",u)}));
+l.forEach(function(u){var m=new Image();m.loading="lazy";m.alt="Foto van ons";m.src=u;m.onclick=function(){$("lbi").src=u;$("lb").style.display="flex"};$("grid").appendChild(m)})}).catch(function(){});
+$("more").onclick=function(){$("grid").hidden=!$("grid").hidden};
+$("lb").onclick=function(){this.style.display="none"};
 
 $("send").onclick=function(){
 var n=$("rn").value.trim(),a=$("ra").value,b=this;
-if(!n){$("st").textContent="Vul asseblief jou naam in.";return}
-var t="ANTWOORD: "+a+" | Nommer: "+$("rc").value+" | E-pos: "+$("re").value+" | Gaste: "+(a==="Ja"?$("rg").value:0)+" | Verblyf: "+(a==="Ja"?$("rv").value:"Nee")+" | Boodskap: "+$("rm").value;
-b.disabled=true;$("st").textContent="Stuur tans…";
+if(!n){$("err").textContent="Vul asseblief jou naam in.";return}
+b.disabled=true;b.textContent="Stuur tans…";$("err").textContent="";
+var t="ANTWOORD: "+a+(a==="Ja"?" | Gaste: "+$("rg").value:"")+" | Boodskap: "+$("rm").value;
 fetch(SHEET_URL,{method:"POST",mode:"no-cors",body:new URLSearchParams({name:n,response:a,message:t})}).then(function(){
-$("st").textContent=a==="Ja"?"Dankie! Ons sien jou daar 🥂":"Dankie dat jy laat weet. Ons sal jou mis 💙";b.hidden=true;burst(W*.5,H*.5,200)},function(){$("st").textContent="Kon nie stuur nie. Probeer asseblief weer.";b.disabled=false})};
+$("box").innerHTML=a==="Ja"?'<h2>Ons sien jou daar! 🥂</h2>':'<h2>Ons sal jou mis 💙</h2>';
+if(a==="Ja")burst(W*.5,H*.5,200)},function(){$("err").textContent="Kon nie stuur nie. Probeer asseblief weer.";b.disabled=false;b.textContent="Stuur RSVP 💌"})};
 </script>
 </body>
 </html>
