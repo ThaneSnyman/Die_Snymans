@@ -235,4 +235,19 @@ function get(f){return fetch("https://api.github.com/repos/"+REPO+"/contents/"+f
 get("photos").then(function(l){l.slice(0,12).forEach(function(u,n){
 var a=document.createElement("div");a.className="s";a.style.backgroundImage="url('"+u+"')";$("hs").appendChild(a);hs.push(a);
 var g=document.createElement("div");g.className="g";g.style.backgroundImage=a.style.backgroundImage;$("gal").appendChild(g);gs.push(g);
-var b=document.createElement("button");b.type="button";b.setAttribute("aria-label","Foto
+var b=document.createElement("button");b.type="button";b.setAttribute("aria-label","Foto "+(n+1));b.onclick=function(){gz(n)};$("gd").appendChild(b);gd.push(b)});
+if(hs.length){hz(0);gz(0);setInterval(function(){hz((hi+1)%hs.length);gz((gi+1)%gs.length)},5000)}}).catch(function(){});
+
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)e.target.classList.add("in")})},{threshold:.1});
+document.querySelectorAll(".rv").forEach(function(e){io.observe(e)});
+
+$("send").onclick=function(){
+var n=$("rn").value.trim(),a=$("ra").value,b=this;
+if(!n){$("st").textContent="Vul asseblief jou naam in.";return}
+var t="ANTWOORD: "+a+" | Nommer: "+$("rc").value+" | E-pos: "+$("re").value+" | Gaste: "+(a==="Ja"?$("rg").value:0)+" | Verblyf: "+(a==="Ja"?$("rv").value:"Nee")+" | Boodskap: "+$("rm").value;
+b.disabled=true;$("st").textContent="Stuur tans…";
+fetch(SHEET_URL,{method:"POST",mode:"no-cors",body:new URLSearchParams({name:n,response:a,message:t})}).then(function(){
+$("st").textContent=a==="Ja"?"Dankie! Ons sien jou daar 🥂":"Dankie dat jy laat weet. Ons sal jou mis 💙";b.hidden=true;burst(W*.5,H*.5,200)},function(){$("st").textContent="Kon nie stuur nie. Probeer asseblief weer.";b.disabled=false})};
+</script>
+</body>
+</html>
