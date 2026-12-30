@@ -8,6 +8,7 @@
 <meta property="og:description" content="9 Oktober 2027 · Cradle Valley">
 <meta property="og:image" content="https://thanesnyman.github.io/Die_Snymans/troufoto.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<!-- Vir die Spotify-speellys: skakel "collaborative" aan en gebruik die uitnodigingskakel as gaste liedjies moet kan byvoeg. -->
 <style>
 :root{--bg:#f4f9fc;--card:#fff;--ink:#2e2328;--muted:#6f6168;--accent:#7b2d3b;--on:#fff;--line:#d5e3ee}
 @media (prefers-color-scheme:dark){:root{--bg:#1a1417;--card:#261c20;--ink:#f1e8ec;--muted:#b7a6ad;--accent:#a9cbe3;--on:#1a1417;--line:#3b2c32}}
@@ -21,12 +22,12 @@ section{max-width:900px;margin:0 auto;padding:76px 22px}
 h2{font-size:clamp(34px,7vw,52px);text-align:center;margin-bottom:6px}
 .sub{text-align:center;color:var(--muted);margin:0 0 36px;font:italic 21px "Cormorant Garamond",serif}
 #fx{position:fixed;inset:0;pointer-events:none;z-index:60}
-#home{max-width:none;min-height:88vh;position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff;background:linear-gradient(120deg,#4a1220,#7b2d3b,#5d8fb3,#a9cbe3,#7b2d3b);background-size:300% 300%;animation:flow 14s ease infinite;text-shadow:0 2px 14px rgba(0,0,0,.25)}
+#home{max-width:none;min-height:88vh;position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff;background:linear-gradient(120deg,#4a1220,#7b2d3b,#5d8fb3,#a9cbe3,#7b2d3b);background-size:300% 300%;animation:flow 14s ease infinite;text-shadow:0 2px 14px rgba(0,0,0,.5)}
 @keyframes flow{50%{background-position:100% 50%}}
 .s,.hshade{position:absolute;inset:0}
-.s{background-size:cover;background-position:center;opacity:0;transition:opacity 1.4s,transform 7s linear}
-.s.on{opacity:1;transform:scale(1.07)}
-.hshade{background:linear-gradient(rgba(74,18,32,.55),rgba(74,18,32,.35) 45%,rgba(74,18,32,.72))}
+.s{background-size:contain;background-position:center;background-repeat:no-repeat;opacity:0;transition:opacity 1.4s}
+.s.on{opacity:1}
+.hshade{background:linear-gradient(rgba(74,18,32,.45),rgba(74,18,32,.25) 45%,rgba(74,18,32,.6))}
 .hc{position:relative;display:flex;flex-direction:column;align-items:center}
 .kicker{letter-spacing:.35em;text-transform:uppercase;font-size:13px}
 #names{font-size:clamp(50px,13vw,110px);line-height:1.05;margin:14px 0}
@@ -53,18 +54,22 @@ h2{font-size:clamp(34px,7vw,52px);text-align:center;margin-bottom:6px}
 .c{text-align:center}
 .sw{display:flex;justify-content:center;gap:12px;margin:22px 0 0}
 .sw i{width:44px;height:44px;border-radius:50%;border:3px solid #fff;box-shadow:0 4px 12px rgba(0,0,0,.2)}
-iframe{width:100%;height:300px;border:0;border-radius:18px;margin-top:20px}
-.gal{position:relative;aspect-ratio:16/10;border-radius:20px;overflow:hidden;background:linear-gradient(160deg,#7b2d3b,#a9cbe3)}
-.g{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity 1.2s}
+iframe{width:100%;border:0;border-radius:18px;margin-top:20px}
+.map{height:300px}
+.gal{position:relative;aspect-ratio:4/5;max-height:80vh;width:100%;border-radius:20px;overflow:hidden;background:var(--card);border:1px solid var(--line)}
+.g{position:absolute;inset:0;background-size:contain;background-position:center;background-repeat:no-repeat;opacity:0;transition:opacity 1.2s}
 .g.on{opacity:1}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:6px;margin-top:20px}
 .grid[hidden]{display:none}
-.grid img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px;cursor:pointer}
+.grid img{width:100%;aspect-ratio:1;object-fit:contain;background:var(--card);border-radius:8px;cursor:pointer}
 #lb{position:fixed;inset:0;z-index:50;background:rgba(15,8,11,.95);display:none;align-items:center;justify-content:center;padding:16px}
 #lb img{max-width:100%;max-height:100%}
 details{border-bottom:1px solid var(--line);padding:16px 4px}
 summary{cursor:pointer;font:600 23px "Cormorant Garamond",serif}
 details p{margin:10px 0 0;color:var(--muted)}
+.wx{background:linear-gradient(135deg,#7b2d3b,#5d8fb3);color:#fff;border-radius:18px;padding:20px;text-align:center;margin-top:12px}
+.wx b{display:block;font:600 44px "Cormorant Garamond",serif}
+.wx a{color:#fff}
 input,select,textarea{width:100%;padding:12px;margin:6px 0 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit}
 label{font-size:14px;color:var(--muted)}
 footer{text-align:center;color:var(--muted);padding:40px 22px 90px;font-size:14px}
@@ -115,6 +120,7 @@ footer{text-align:center;color:var(--muted);padding:40px 22px 90px;font-size:14p
 <div class="gal" id="gal"></div>
 <p class="c"><button class="btn" id="more" type="button">Sien meer van ons →</button></p>
 <div class="grid" id="grid" hidden></div>
+<div class="card c" style="margin-top:30px"><h3>Deel die aand met ons</h3><p>Voeg jou foto's van die aand by ons album.</p><a class="btn" href="https://photos.app.goo.gl/9ZiaQah1sBJTzNSu7" target="_blank" rel="noopener">Voeg foto's by 📸</a></div>
 </section>
 
 <section id="details">
@@ -126,7 +132,7 @@ footer{text-align:center;color:var(--muted);padding:40px 22px 90px;font-size:14p
 <div class="sw" aria-label="Ons kleurpalet"><i style="background:#4a1220"></i><i style="background:#7b2d3b"></i><i style="background:#a9cbe3"></i><i style="background:#dcebf5"></i></div>
 <div class="c">Ons kleure: burgundy en ligblou</div>
 </div>
-<iframe title="Kaart na Cradle Valley" loading="lazy" src="https://maps.google.com/maps?q=Cradle+Valley,+R374,+Zwartkop,+Muldersdrift&output=embed"></iframe>
+<iframe class="map" title="Kaart na Cradle Valley" loading="lazy" src="https://maps.google.com/maps?q=Cradle+Valley,+R374,+Zwartkop,+Muldersdrift&output=embed"></iframe>
 <p class="c"><a class="btn" href="https://maps.google.com/?q=Cradle+Valley,+12+R374,+Zwartkop,+Muldersdrift,+1739" target="_blank" rel="noopener">Kry Aanwysings 📍</a> <a class="btn" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Thane+%26+Chanel+se+Troue&dates=20271009T150000/20271010T000000&ctz=Africa/Johannesburg&location=Cradle+Valley%2C+12+R374%2C+Zwartkop%2C+Muldersdrift%2C+1739" target="_blank" rel="noopener">Voeg by Kalender 📅</a></p>
 </section>
 
@@ -153,7 +159,8 @@ footer{text-align:center;color:var(--muted);padding:40px 22px 90px;font-size:14p
 
 <section id="playlist">
 <h2>Ons Speellys</h2><p class="sub">Help ons om die perfekte dansvloer te bou</p>
-<p class="c"><a class="btn" href="https://open.spotify.com/playlist/5n5kC9Qvxk2O203o6GjWGb" target="_blank" rel="noopener">Voeg 'n Liedjie By 🎶</a></p>
+<iframe title="Ons Spotify-speellys" height="420" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" src="https://open.spotify.com/embed/playlist/5n5kC9Qvxk2O203o6GjWGb"></iframe>
+<p class="c"><a class="btn" href="https://open.spotify.com/playlist/5n5kC9Qvxk2O203o6GjWGb?si=X7cJN6NlR2-ZPqBtNJmRYg" target="_blank" rel="noopener">Voeg 'n Liedjie By 🎶</a></p>
 </section>
 
 <section id="faq">
@@ -161,7 +168,9 @@ footer{text-align:center;color:var(--muted);padding:40px 22px 90px;font-size:14p
 <details><summary>Wat moet ek aantrek?</summary><p>[Kleredrag. Burgundy en ligblou is welkom!]</p></details>
 <details><summary>Is kinders welkom?</summary><p>[Julle antwoord]</p></details>
 <details><summary>Kan ek 'n metgesel bring?</summary><p>[Julle antwoord]</p></details>
-<details><summary>Hoe is die weer?</summary><p>[Tipiese weer vir die tyd van die jaar]</p></details>
+<details open><summary>Hoe is die weer?</summary><p>Oktober is gewoonlik warm met koel aande, en laatmiddag-donderstorms is moontlik.</p>
+<div class="wx"><div>Nou by Cradle Valley</div><b id="wt">…</b><div id="wd"></div>
+<a href="https://www.accuweather.com/en/za/magaliesburg/298122/weather-forecast/298122" target="_blank" rel="noopener">Volledige voorspelling op AccuWeather →</a><br><small>Huidige weerdata: <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a></small></div></details>
 <details><summary>Mag ek foto's neem tydens die seremonie?</summary><p>[Julle antwoord]</p></details>
 </section>
 
@@ -171,7 +180,7 @@ footer{text-align:center;color:var(--muted);padding:40px 22px 90px;font-size:14p
 <label for="rn">Jou naam (of name)</label><input id="rn">
 <label for="ra">Gaan jy by ons wees?</label>
 <select id="ra"><option value="Ja">Ja, ons sal daar wees 🎉</option><option value="Kan nie kom nie">Ongelukkig kan ons nie kom nie</option></select>
-<label for="rg">Aantal gaste</label><input id="rg" type="number" min="1" value="1">
+<label for="rg">Plus One (volle naam)</label><input id="rg">
 <label for="rm">Dieetvereistes of 'n boodskap</label><textarea id="rm" rows="3"></textarea>
 <p class="c" id="err" role="alert"></p>
 <p class="c"><button class="btn" id="send" type="button">Stuur RSVP 💌</button></p>
@@ -197,6 +206,11 @@ function tick(){var s=Math.max(0,Math.floor((new Date("2027-10-09T15:00:00+02:00
 $("d").textContent=Math.floor(s/86400);$("h").textContent=Math.floor(s%86400/3600);$("m").textContent=Math.floor(s%3600/60);$("s").textContent=s%60}
 tick();setInterval(tick,1000);
 
+function weather(){fetch("https://api.open-meteo.com/v1/forecast?latitude=-26.00&longitude=27.82&current=temperature_2m,weather_code,wind_speed_10m&timezone=Africa%2FJohannesburg").then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){
+var c=j.current,w=c.weather_code,t=w===0?"☀️ Helder":w<=3?"⛅ Gedeeltelik bewolk":w<=48?"🌫️ Mistig":w<=67?"🌧️ Reën":w<=77?"❄️ Sneeu":w<=82?"🌦️ Buie":w<=86?"❄️ Sneeu":"⛈️ Donderstorms";
+$("wt").textContent=Math.round(c.temperature_2m)+"°C";$("wd").textContent=t+" · Wind "+Math.round(c.wind_speed_10m)+" km/h"}).catch(function(){$("wt").textContent="—";$("wd").textContent="Weer is tans nie beskikbaar nie"})}
+weather();setInterval(weather,9e5);
+
 var cv=$("fx"),cx=cv.getContext("2d"),P=[],W,H,COL=["#7b2d3b","#a9cbe3","#ffffff","#e8b4bf","#5d8fb3"];
 function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight}rs();addEventListener("resize",rs);
 function burst(x,y,n){for(var k=0;k<n;k++){var a=Math.random()*6.283,s=4+Math.random()*9;P.push({x:x,y:y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-6,c:COL[k%5],l:120+Math.random()*60})}}
@@ -218,7 +232,7 @@ $("send").onclick=function(){
 var n=$("rn").value.trim(),a=$("ra").value,b=this;
 if(!n){$("err").textContent="Vul asseblief jou naam in.";return}
 b.disabled=true;b.textContent="Stuur tans…";$("err").textContent="";
-var t="ANTWOORD: "+a+(a==="Ja"?" | Gaste: "+$("rg").value:"")+" | Boodskap: "+$("rm").value;
+var t="ANTWOORD: "+a+(a==="Ja"?" | Plus One: "+$("rg").value:"")+" | Boodskap: "+$("rm").value;
 fetch(SHEET_URL,{method:"POST",mode:"no-cors",body:new URLSearchParams({name:n,response:a,message:t})}).then(function(){
 $("box").innerHTML=a==="Ja"?'<h2>Ons sien jou daar! 🥂</h2>':'<h2>Ons sal jou mis 💙</h2>';
 if(a==="Ja")burst(W*.5,H*.5,200)},function(){$("err").textContent="Kon nie stuur nie. Probeer asseblief weer.";b.disabled=false;b.textContent="Stuur RSVP 💌"})};
